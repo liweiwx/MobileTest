@@ -1,5 +1,5 @@
 //
-//  BookingTableViewCell.swift
+//  MTBookingTableViewCell.swift
 //  MobileTest
 //
 //  Created by Vandy on 2025/10/17.
@@ -130,7 +130,7 @@ class BookingTableViewCell: UITableViewCell {
     // MARK: - Configuration
     
     func configure(with segment: MTSegment) {
-        segmentIdLabel.text = "航段 #\(segment.id)"
+        segmentIdLabel.text = "运输段 #\(segment.id)"
         originLabel.text = segment.originAndDestinationPair.origin.displayName
         destinationLabel.text = segment.originAndDestinationPair.destination.displayName
         cityLabel.text = "\(segment.originAndDestinationPair.originCity) → \(segment.originAndDestinationPair.destinationCity)"

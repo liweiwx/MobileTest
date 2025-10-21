@@ -1,5 +1,5 @@
 //
-//  BookingModels.swift
+//  MTBookingModels.swift
 //  MobileTest
 //
 //  Created by Vandy on 2025/10/17.
@@ -50,7 +50,7 @@ struct MTCachedBookingData: Codable {
 }
 
 // MARK: - Data Manager Result
-enum DataManagerResult<T> {
+enum MTDataManagerResult<T> {
     case success(T)
     case failure(DataManagerError)
 }

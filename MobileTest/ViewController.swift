@@ -15,8 +15,8 @@ class ViewController: UIViewController {
     
     // Data
     private var bookingData: MTBookingResponse?
-    private let dataManager = BookingDataManager.shared
-    
+    private let dataManager = MTBookingDataManager.shared
+
     // MARK: - Lifecycle
     
     override func viewDidLoad() {
@@ -125,17 +125,17 @@ class ViewController: UIViewController {
     private func printBookingData(_ data: MTBookingResponse) {
         print("""
         Booking数据详情:
-        - 船舶参考号: \(data.shipReference)
-        - 船舶令牌: \(data.shipToken)
-        - 可签发票务检查: \(data.canIssueTicketChecking)
+        - 运输参考号: \(data.shipReference)
+        - 运输令牌: \(data.shipToken)
+        - 值机核验: \(data.canIssueTicketChecking ? "可直接刷证核验": "无法核验")
         - 过期时间: \(data.expiryTime)
         - 持续时间: \(data.duration)秒
-        - 航段数量: \(data.segments.count)
+        - 运输段数量: \(data.segments.count)
         """)
         
         for (index, segment) in data.segments.enumerated() {
             print("""
-            航段 \(index + 1):
+            运输段 \(index + 1):
             - ID: \(segment.id)
             - 出发地: \(segment.originAndDestinationPair.origin.displayName) (\(segment.originAndDestinationPair.originCity))
             - 目的地: \(segment.originAndDestinationPair.destination.displayName) (\(segment.originAndDestinationPair.destinationCity))
@@ -191,12 +191,12 @@ extension ViewController: UITableViewDataSource {
            let data = bookingData {
             label.text = """
         Booking数据详情:
-        - 船舶参考号: \(data.shipReference)
-        - 船舶令牌: \(data.shipToken)
-        - 可签发票务检查: \(data.canIssueTicketChecking)
+        - 运输参考号: \(data.shipReference)
+        - 运输令牌: \(data.shipToken)
+        - 值机核验: \(data.canIssueTicketChecking ? "可直接刷证核验": "无法核验")
         - 过期时间: \(Date(timeIntervalSince1970: Double(data.expiryTime) ?? 0).formateDate())
         - 持续时间: \(data.duration)秒
-        - 航段数量: \(data.segments.count)
+        - 运输段数量: \(data.segments.count)
         """
         }
         
@@ -228,7 +228,7 @@ extension ViewController: UITableViewDelegate {
         tableView.deselectRow(at: indexPath, animated: true)
         
         if let segment = bookingData?.segments[indexPath.row] {
-            print("用户点击了航段: \(segment.id)")
+            print("用户点击了运输段: \(segment.id)")
         }
     }
 }

@@ -1,5 +1,5 @@
 //
-//  BookingService.swift
+//  MTBookingService.swift
 //  MobileTest
 //
 //  Created by Vandy on 2025/10/17.
@@ -8,23 +8,23 @@
 import Foundation
 
 // MARK: - Booking Service Protocol
-protocol BookingServiceProtocol {
-    func fetchBookingData(completion: @escaping (DataManagerResult<MTBookingResponse>) -> Void)
+protocol MTBookingServiceProtocol {
+    func fetchBookingData(completion: @escaping (MTDataManagerResult<MTBookingResponse>) -> Void)
 }
 
 // MARK: - Booking Service Implementation
-class BookingService: BookingServiceProtocol {
-    
+class MTBookingService: MTBookingServiceProtocol {
+
     private let mockDataFileName = "booking"
     
-    func fetchBookingData(completion: @escaping (DataManagerResult<MTBookingResponse>) -> Void) {
+    func fetchBookingData(completion: @escaping (MTDataManagerResult<MTBookingResponse>) -> Void) {
         // 模拟网络延迟
         DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 1.0) {
             self.loadMockData(completion: completion)
         }
     }
     
-    private func loadMockData(completion: @escaping (DataManagerResult<MTBookingResponse>) -> Void) {
+    private func loadMockData(completion: @escaping (MTDataManagerResult<MTBookingResponse>) -> Void) {
         guard let path = Bundle.main.path(forResource: mockDataFileName, ofType: "json") else {
             completion(.failure(.invalidData))
             return
